@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-time="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123C32">
+  <meta name="description" content="Religious Management System — a calm personal worship companion for Qur'an reading, Zikr and Sunnah fasting.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RMS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>RMS — Religious Management System</title>
+  <script>
+    /* Set theme and time-of-day before first paint so there is no flash. */
+    (function () {
+      var d = document.documentElement, t = 'system';
+      try { t = localStorage.getItem('rms.theme') || 'system'; } catch (e) {}
+      var dark = t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      d.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var h = new Date().getHours();
+      d.setAttribute('data-time', h >= 4 && h < 7 ? 'dawn' : h < 16 ? 'day' : h < 19 ? 'dusk' : 'night');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#/home" aria-label="RMS home">
+        <svg viewBox="0 0 48 56" width="44" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 52V28C7 16 17 9 24 3c7 6 17 13 17 25v24"/><path d="M16 52V30c0-6 4-10 8-14 4 4 8 8 8 14v22"/></svg>
+        <span>RMS</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="side-nav">
+          <li><a href="#/home" data-route="home"><span class="nav-ico" data-icon="home"></span><span>Home</span></a></li>
+          <li><a href="#/quran" data-route="quran"><span class="nav-ico" data-icon="book"></span><span>Qur'an</span></a></li>
+          <li><a href="#/zikr" data-route="zikr"><span class="nav-ico" data-icon="moon"></span><span>Zikr &amp; Fasting</span></a></li>
+          <li><a href="#/history" data-route="history"><span class="nav-ico" data-icon="clock"></span><span>History</span></a></li>
+        </ul>
+        <a class="side-record" href="#/record" data-route="record"><span data-icon="plus"></span><span>New record</span></a>
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="#/settings" data-route="settings"><span class="nav-ico" data-icon="gear"></span><span>Settings</span></a>
+        <button type="button" class="side-link" data-act="toggleTheme" aria-label="Switch light and dark theme"><span class="nav-ico" data-icon="moon"></span><span>Dark mode</span></button>
+        <p class="side-ver">RMS v1.0</p>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="hero" id="hero" role="banner">
+        <div class="hero__art" id="heroArt" aria-hidden="true">
+          <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" focusable="false">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--sky-top)"/><stop offset="1" style="stop-color:var(--sky-bot)"/>
+              </linearGradient>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" style="stop-color:var(--glow);stop-opacity:.95"/>
+                <stop offset=".45" style="stop-color:var(--glow);stop-opacity:.28"/>
+                <stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/>
+              </radialGradient>
+              <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--sky-bot)"/><stop offset="1" style="stop-color:var(--sky-top)"/>
+              </linearGradient>
+              <clipPath id="waterClip"><rect x="0" y="330" width="1200" height="90"/></clipPath>
+              <g id="mosque">
+                <rect x="790" y="262" width="140" height="68"/>
+                <path d="M796 262C796 214 824 196 860 190C896 196 924 214 924 262Z"/>
+                <rect x="858.5" y="168" width="3" height="24"/><circle cx="860" cy="164" r="5"/>
+                <rect x="738" y="282" width="62" height="48"/><rect x="920" y="282" width="62" height="48"/>
+                <path d="M740 282C740 256 756 246 772 244C788 246 800 256 800 282Z"/>
+                <path d="M980 282C980 256 964 246 948 244C932 246 920 256 920 282Z"/>
+                <rect x="690" y="300" width="44" height="30"/><rect x="986" y="300" width="44" height="30"/>
+                <path d="M690 300C690 282 700 276 712 274C724 276 734 282 734 300Z"/>
+                <path d="M1030 300C1030 282 1020 276 1008 274C996 276 986 282 986 300Z"/>
+                <rect x="661" y="190" width="14" height="140"/><rect x="656" y="200" width="24" height="5"/>
+                <path d="M659 190L668 160L677 190Z"/><circle cx="668" cy="156" r="3.5"/>
+                <rect x="1045" y="190" width="14" height="140"/><rect x="1040" y="200" width="24" height="5"/>
+                <path d="M1043 190L1052 160L1061 190Z"/><circle cx="1052" cy="156" r="3.5"/>
+                <rect x="617" y="238" width="11" height="92"/><rect x="613" y="246" width="19" height="4"/>
+                <path d="M615 238L622.500 214L630 238Z"/>
+                <rect x="1092" y="238" width="11" height="92"/><rect x="1088" y="246" width="19" height="4"/>
+                <path d="M1090 238L1097.500 214L1105 238Z"/>
+                <g style="fill:var(--win)">
+                  <path d="M845 330V294A15 15 0 0 1 875 294V330Z"/>
+                  <path d="M802 322v-22a6 6 0 0 1 12 0v22Z"/><path d="M820 322v-22a6 6 0 0 1 12 0v22Z"/>
+                  <path d="M888 322v-22a6 6 0 0 1 12 0v22Z"/><path d="M906 322v-22a6 6 0 0 1 12 0v22Z"/>
+                  <path d="M750 322v-14a5 5 0 0 1 10 0v14Z"/><path d="M770 322v-14a5 5 0 0 1 10 0v14Z"/>
+                  <path d="M940 322v-14a5 5 0 0 1 10 0v14Z"/><path d="M960 322v-14a5 5 0 0 1 10 0v14Z"/>
+                  <rect x="666" y="236" width="4" height="12" rx="2"/><rect x="1050" y="236" width="4" height="12" rx="2"/>
+                </g>
+              </g>
+            </defs>
+            <rect width="1200" height="420" fill="url(#sky)"/>
+            <g class="arcs" fill="none" stroke-linecap="round">
+              <path class="arc a1" d="M-60 340C180 120 520 40 820 150S1160 330 1320 110" stroke-width="1.6"/>
+              <path class="arc a2" d="M-60 380C220 190 560 110 860 210S1160 360 1320 190" stroke-width="1.1"/>
+              <path class="arc a3" d="M300 420C440 250 700 160 900 230S1180 330 1300 260" stroke-width="1"/>
+              <path class="rib r1" d="M640 335V256C640 160 760 96 860 36C960 96 1080 160 1080 256V335" stroke-width="1.4"/>
+              <path class="rib r2" d="M560 335V260C560 140 730 60 860 8C990 60 1160 140 1160 260V335" stroke-width="1"/>
+            </g>
+            <circle class="glow" cx="860" cy="250" r="300" fill="url(#glow)"/>
+            <g class="stars" style="fill:var(--glow)">
+              <circle class="s s1" cx="540" cy="70" r="1.6"/><circle class="s s2" cx="1010" cy="52" r="1.4"/>
+              <circle class="s s3" cx="760" cy="40" r="1.2"/><circle class="s s4" cx="1130" cy="120" r="1.6"/>
+              <circle class="s s5" cx="470" cy="150" r="1.2"/><circle class="s s6" cx="930" cy="96" r="1.1"/>
+            </g>
+            <g style="fill:var(--sil)"><use href="#mosque"/></g>
+            <rect x="0" y="330" width="1200" height="90" fill="url(#water)"/>
+            <g clip-path="url(#waterClip)"><g transform="translate(0 660) scale(1 -1)" opacity=".2" style="fill:var(--sil)"><use href="#mosque"/></g></g>
+            <g class="ripples" stroke-linecap="round" fill="none">
+              <path class="rp p1" d="M700 350h160M780 366h220" stroke-width="1.4"/>
+              <path class="rp p2" d="M740 380h120M900 392h140" stroke-width="1.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero__top">
+          <button class="icon-btn" id="backBtn" data-act="back" aria-label="Back" data-icon="back" hidden></button>
+          <span class="hero__spacer"></span>
+          <span class="date-pill" id="heroDate"></span>
+          <button class="icon-btn hero__gear" id="settingsBtn" data-act="settings" aria-label="Settings" data-icon="gear"></button>
+        </div>
+
+        <div class="hero__copy">
+          <h1 id="screenTitle">Home</h1>
+          <p id="heroSub"></p>
+          <span class="hero__rule" aria-hidden="true"></span>
+        </div>
+
+        <svg class="hero__wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 70V34C180 8 380 52 640 40S1040 4 1200 26V70Z" fill="var(--bg)"/>
+        </svg>
+      </header>
+
+      <main id="main" tabindex="-1" aria-live="polite"></main>
+      <p class="page-foot">May Allah accept our deeds</p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#/home" data-route="home"><span class="nav-ico" data-icon="home"></span><span>Home</span></a></li>
+      <li><a href="#/quran" data-route="quran"><span class="nav-ico" data-icon="book"></span><span>Qur'an</span></a></li>
+      <li class="nav-fab"><a href="#/record" data-route="record" aria-label="New record"><span class="fab" data-icon="plus"></span><span>Record</span></a></li>
+      <li><a href="#/zikr" data-route="zikr"><span class="nav-ico" data-icon="moon"></span><span>Zikr &amp; Fasting</span></a></li>
+      <li><a href="#/history" data-route="history"><span class="nav-ico" data-icon="clock"></span><span>History</span></a></li>
+    </ul>
+  </nav>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:1rem">RMS needs JavaScript enabled to run.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data/surahs.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/quran.js"></script>
+  <script src="js/views/zikr.js"></script>
+  <script src="js/views/history.js"></script>
+  <script src="js/views/record-form.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
